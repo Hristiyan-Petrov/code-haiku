@@ -14,5 +14,5 @@
     font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
     font-size: 1.5rem;
     line-height: 1.75;
-    color: var(300);
+    color: var(--slate-300);
 }
