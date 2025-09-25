@@ -1,0 +1,18 @@
+.container {
+    margin-top: 2.5rem;
+    width: 100%;
+    max-width: 42rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--slate-700);
+    background-color: var(--slate-800) /* slate-800 with 50% opacity */;
+    padding: 1.5rem;
+}
+
+.haikuText {
+    /* white-space: pre-wrap; */
+    text-align: center;
+    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    font-size: 1.5rem;
+    line-height: 1.75;
+    color: var(300);
+}
