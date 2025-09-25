@@ -1,7 +1,5 @@
 .form {
-    margin-top: 2rem;
     width: 100%;
-    max-width: 12rem;
 }
 
 .inputGroup {
@@ -15,42 +13,42 @@
 .textarea {
     width: 100%;
     resize: none;
-    border-radius: 0.375rem;
-    border: 1px solid var(--slate-700);
-    background-color: var(--slate-800);
-    padding: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    background-color: var(----surface);
+    padding: 1.25rem;
     font-size: 1rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    color: var(--slate-300);
+    font-family: 'Fira Code', 'JetBrains Mono', monospace;
+    color: var(--text-main);
+    transition: all 0.2s;
     outline: none;
 }
 
 .textarea:focus {
-    border-color: var(--blue-500);
+    border-color: var(--primary);
 }
 
 /* .focusRing {} */
 
 .buttonContainer {
-    margin-top: 1.5rem;
+    margin-top: 2rem;
     display: flex;
     justify-content: center;
 }
 
 .button {
-    display: inline-flex;
+    background: linear-gradient(90deg, #6c47ff, #b49bff);
+    border: none;
+    border-radius: 2rem;
     align-items: center;
-    border-radius: 0.375rem;
-    background-color: var(--blue-600);
-    padding: 0.75rem 1.5rem;
+    padding: 1rem 2.5rem;
     font-size: 1rem;
     font-weight: 600;
-    color: var(--slate-100);
-    border: none;
+    color: var(----text-main);
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: all 0.3s;
 }
 
 .button:hover {
-    background-color: var(--blue-500);
+    transform: scale(1.05);
 }

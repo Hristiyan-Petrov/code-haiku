@@ -14,10 +14,12 @@ import styles from './home.module.css';
 
 export default function Home() {
     return (
-        <main className={styles.main}>
-            <Header />
-            <CodeInputForm />
-            <HaikuDisplay />
-        </main>
+        <div className={styles.container}>
+            <main className={styles.contentWrapper}>
+                <Header />
+                <CodeInputForm />
+                <HaikuDisplay />
+            </main>
+        </div>
     );
 }
