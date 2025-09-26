@@ -13,6 +13,4 @@ body {
   font-family: 'Inter', sans-serif; /* A cleaner, more modern font */
   background-color: var(--background);
   color: var(--text-main);
-  /* -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale; */
 }
