@@ -1,11 +1,10 @@
-// import type { Route } from "./+types/home";
-
 import CodeInputForm from "~/components/CodeInputForm/CodeInputForm";
 import HaikuDisplay from "~/components/HaikuDisplay/HaikuDisplay";
 import { Header } from "~/components/Header/Header";
 import styles from './home.module.css';
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { useActionData, useNavigation, type ActionFunctionArgs } from "react-router";
+import { useEffect, useState } from "react";
 
 const json = (dataObj: any, statusObj?: ResponseInit) => new Response(
     JSON.stringify(dataObj),
@@ -84,8 +83,20 @@ export default function Home() {
 
     const isLoading = navigation.state === 'submitting';
 
-    const haiku = actionData?.haiku ?? null;
-    const error = actionData?.error ?? null;
+    const [haiku, setHaiku] = useState<string | null>(null);
+    const [error, setError] = useState<string | null>(null);
+    
+    useEffect(() => {
+        if (isLoading) {
+            setHaiku(null);
+            setError(null);
+        }
+
+        if (!isLoading && actionData) {
+            setHaiku(actionData.haiku ?? null);
+            setError(actionData.error ?? null);
+        }
+    }, [isLoading, actionData]);
 
     return (
         <div className={styles.container}>

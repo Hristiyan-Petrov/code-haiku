@@ -16,7 +16,6 @@ export default function CodeInputForm({ isLoading }: CodeInputFormProps) {
                     className={styles.textarea}
                     placeholder="Hello, World!"
                     disabled={isLoading}
-                    key={isLoading ? 'loading' : 'ready'}
                 />
                 {/* <div className={styles.focusRing}>
                 </div> */}
