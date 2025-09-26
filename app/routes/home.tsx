@@ -5,6 +5,7 @@ import styles from './home.module.css';
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { useActionData, useNavigation, type ActionFunctionArgs } from "react-router";
 import { useEffect, useState } from "react";
+import LoadingIndicator from "~/components/LoadingIndicator/LoadingIndicator";
 
 const json = (dataObj: any, statusObj?: ResponseInit) => new Response(
     JSON.stringify(dataObj),
@@ -85,7 +86,7 @@ export default function Home() {
 
     const [haiku, setHaiku] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
-    
+
     useEffect(() => {
         if (isLoading) {
             setHaiku(null);
@@ -103,7 +104,12 @@ export default function Home() {
             <main className={styles.contentWrapper}>
                 <Header />
                 <CodeInputForm isLoading={isLoading} />
-                <HaikuDisplay haiku={haiku} error={error} />
+
+                {isLoading 
+                ? <LoadingIndicator />
+                : <HaikuDisplay haiku={haiku} error={error} />
+                }
+
             </main>
         </div>
     );
