@@ -15,3 +15,22 @@
     color: var-var(--text-secondary);
     opacity: 0.9;
 }
+
+.errorText {
+  white-space: pre-wrap;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #fca5a5;
+}
+
+.placeholderText {
+    white-space: pre-wrap;
+    text-align: center;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 2rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+}

@@ -5,7 +5,7 @@ import HaikuDisplay from "~/components/HaikuDisplay/HaikuDisplay";
 import { Header } from "~/components/Header/Header";
 import styles from './home.module.css';
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import { type ActionFunctionArgs } from "react-router";
+import { useActionData, useNavigation, type ActionFunctionArgs } from "react-router";
 
 const json = (dataObj: any, statusObj?: ResponseInit) => new Response(
     JSON.stringify(dataObj),
@@ -34,13 +34,14 @@ export async function action({ request }: ActionFunctionArgs) {
         );
     }
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: 'gemini-pro' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
 
     //  4. Create the  prompt
     const prompt = `
         You are a Japanese haiku master. Analyze this code snippet and write a short,
         elegant haiku in the 5-7-5 syllable format about its function, purpose, or essence.
-        Do not mention code, functions, or variables directly. Be poetic and metaphorical.
+        Do not mention code, functions, or variables directly. Be poetic and metaphorical. 
+        The haiku must be written in English.
 
         Code Snippet:
         \`\`\`
@@ -73,12 +74,25 @@ export async function action({ request }: ActionFunctionArgs) {
 
 
 export default function Home() {
+    type ActionData = {
+        haiku?: string,
+        error?: string
+    };
+
+    const actionData = useActionData<ActionData>();
+    const navigation = useNavigation();
+
+    const isLoading = navigation.state === 'submitting';
+
+    const haiku = actionData?.haiku ?? null;
+    const error = actionData?.error ?? null;
+
     return (
         <div className={styles.container}>
             <main className={styles.contentWrapper}>
                 <Header />
-                <CodeInputForm />
-                <HaikuDisplay />
+                <CodeInputForm isLoading={isLoading} />
+                <HaikuDisplay haiku={haiku} error={error} />
             </main>
         </div>
     );
