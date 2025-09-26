@@ -1,8 +1,42 @@
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .container {
+    display: flex;
+    flex-direction: column;
     margin-top: 4rem;
     width: 100%;
     padding: 2rem;
-    border-top: 1px solid var(--border);   
+    border-top: 1px solid var(--border);
+    animation: fadeIn 2s;
+}
+
+.copyButton {
+    display: flex;
+    justify-content: center;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    color: var(--text-secondary);
+    padding: 0 2rem;
+    margin: 0 auto;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.copyButton:hover {
+ background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
 }
 
 .haikuText {
@@ -33,4 +67,11 @@
     font-size: 2rem;
     line-height: 1.75;
     color: var(--text-secondary);
+}
+
+.copyWrapper {
+    width: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
 }
